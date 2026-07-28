@@ -1,8 +1,5 @@
-/* ===========================
-   Google Font
-=========================== */
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=DM+Sans:wght@500;700&display=swap');
 
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap');
 
 /* ===========================
    Page
@@ -14,12 +11,17 @@
     box-sizing:border-box;
 }
 
+
 body{
 
-    font-family:'Poppins',sans-serif;
+    font-family:'DM Sans',sans-serif;
+
     background:white;
 
+    overflow-x:hidden;
+
 }
+
 
 /* ===========================
    Section
@@ -28,18 +30,24 @@ body{
 .about-section{
 
     width:100%;
+
     min-height:100vh;
 
     display:flex;
+
     justify-content:flex-end;
+
     align-items:center;
 
     background:rgba(255,77,109,0.32);
 
     overflow:hidden;
 
-    padding-right:7%;
+    padding-right:12%;
+
 }
+
+
 
 /* ===========================
    Content
@@ -47,10 +55,13 @@ body{
 
 .content{
 
-    width:700px;
+    width:min(900px,90%);
+
     text-align:right;
 
 }
+
+
 
 /* ===========================
    Title
@@ -58,15 +69,24 @@ body{
 
 .title{
 
-    font-size:5rem;
+    font-family:'Bricolage Grotesque',sans-serif;
+
+    font-size:clamp(3rem,6vw,5rem);
 
     font-weight:800;
 
     color:white;
 
-    line-height:1.1;
+    line-height:1.05;
 
     margin-bottom:35px;
+
+    white-space:nowrap;
+
+    overflow:visible;
+
+    letter-spacing:-0.04em;
+
 
     transform:translateX(-120vw);
 
@@ -74,29 +94,39 @@ body{
 
 }
 
+
+
 .about-word{
 
     color:#CC2F4E;
 
 }
 
+
+
 /* ===========================
-   Description
+   Subtext
 =========================== */
 
 .description{
 
+    font-family:'DM Sans',sans-serif;
+
     font-size:1.45rem;
 
-    line-height:2;
+    line-height:1.8;
 
     font-weight:700;
 
     color:white;
 
+    letter-spacing:-0.01em;
+
 }
 
-/* Hidden words */
+
+
+/* Hidden words before animation */
 
 .description span{
 
@@ -108,7 +138,9 @@ body{
 
 }
 
-/* Highlighted Words */
+
+
+/* Highlighted words */
 
 .description span:nth-child(1),
 .description span:nth-child(2),
@@ -129,7 +161,9 @@ body{
 
 }
 
-/* Animation Class */
+
+
+/* Word animation */
 
 .show{
 
@@ -137,11 +171,14 @@ body{
 
 }
 
+
+
 /* ===========================
-   Keyframes
+   Title Animation
 =========================== */
 
 @keyframes titleSlide{
+
 
     0%{
 
@@ -149,17 +186,20 @@ body{
 
     }
 
-    80%{
 
-        transform:translateX(35px);
+    82%{
+
+        transform:translateX(30px);
+
+    }
+
+
+    92%{
+
+        transform:translateX(-8px);
 
     }
 
-    90%{
-
-        transform:translateX(-10px);
-
-    }
 
     100%{
 
@@ -169,18 +209,28 @@ body{
 
 }
 
+
+
+/* ===========================
+   Word Rise Animation
+=========================== */
+
 @keyframes wordRise{
+
 
     from{
 
         opacity:0;
+
         transform:translateY(20px);
 
     }
 
+
     to{
 
         opacity:1;
+
         transform:translateY(0);
 
     }
